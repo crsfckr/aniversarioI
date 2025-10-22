@@ -1,0 +1,567 @@
+/* PALETA DE CORES DEFINIDA: */
+
+/* Roxo Base: #5d017c (Fundo) */
+
+/* Rosa Choque: #ff00c8 (Destaques/Sombra) */
+
+/* Amarelo Neon: #fff000 (Brilho/Atenção) */
+
+/* Azul Ciano: #00ffff (Complemento) */
+
+/* ------------------------------------------------ */
+
+
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: 'Luckiest Guy', cursive; 
+
+}
+
+
+
+body {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 100vh;
+
+    /* Fundo Roxo Escuro e Vibrante */
+
+    background: #5d017c; 
+
+    color: white;
+
+    overflow: hidden; 
+
+}
+
+
+
+/* Esconde e Mostra as Seções */
+
+.secao-inativa {
+
+    display: none; 
+
+    opacity: 0;
+
+    transition: opacity 1s ease-in-out;
+
+}
+
+
+
+.secao-ativa {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    text-align: center;
+
+    width: 90%;
+
+    max-width: 600px;
+
+    opacity: 1;
+
+    transition: opacity 1s ease-in-out;
+
+}
+
+
+
+/* Estilo para a SEÇÃO 2 (Onde estão as fotos) */
+
+#conteudo {
+
+    /* Fundo levemente translúcido para dar destaque e contraste */
+
+    background-color: rgba(255, 255, 255, 0.1); 
+
+    border-radius: 15px; 
+
+    padding: 30px; 
+
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5); 
+
+}
+
+
+
+/* Títulos */
+
+h1, h2 {
+
+    margin-bottom: 20px;
+
+    /* Sombra do texto em Rosa Choque */
+
+    text-shadow: 3px 3px #ff00c8; 
+
+}
+
+
+
+.titulo-capa {
+
+    font-size: 2.5em;
+
+    /* Título em Amarelo Neon */
+
+    color: #fff000; 
+
+}
+
+
+
+/* ------------------------------------------------ */
+
+/* 2. ESTILO DO BOTÃO PERSONALIZADO DA CAPA */
+
+/* ------------------------------------------------ */
+
+
+
+.btn-class-name {
+
+    /* Cores do botão: Foco em Rosa Choque */
+
+    --primary: 255, 0, 200; /* Rosa Choque RGB */
+
+    --secondary: 150, 0, 120; /* Roxo mais escuro (sombra do botão) */
+
+    width: 200px; 
+
+    height: 100px; 
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    touch-action: manipulation;
+
+    border-radius: 100%;
+
+    position: relative;
+
+    transition: .3s;
+
+    margin-top: 30px; 
+
+}
+
+
+
+.btn-class-name .back {
+
+    background: rgb(var(--secondary));
+
+    border-radius: 100%;
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+
+
+.btn-class-name .front {
+
+    background: linear-gradient(0deg, rgba(var(--primary), .6) 20%, rgba(var(--primary)) 50%);
+
+    box-shadow: 0 .5em 1em -0.2em rgba(var(--secondary), .5);
+
+    border-radius: 100%;
+
+    position: absolute;
+
+    border: 1px solid rgb(var(--secondary));
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 1.5rem; 
+
+    font-weight: 900;
+
+    font-family: 'Luckiest Guy', cursive; 
+
+    transform: translateY(-15%);
+
+    transition: .15s;
+
+    color: white; 
+
+    text-shadow: 1px 1px rgb(var(--secondary));
+
+}
+
+
+
+.btn-class-name:active .front {
+
+    transform: translateY(0%);
+
+    box-shadow: 0 0;
+
+}
+
+
+
+/* ------------------------------------------------ */
+
+/* ANIMAÇÃO PISCANTE (Brilho Amarelo Neon) */
+
+/* ------------------------------------------------ */
+
+
+
+.botao-pisca {
+
+    animation: pisca 1s infinite alternate; 
+
+}
+
+
+
+@keyframes pisca {
+
+    from {
+
+        /* Estado inicial: Brilho Amarelo Neon Suave */
+
+        outline: 5px solid rgba(255, 240, 0, 0.7); 
+
+        box-shadow: 0 0 10px rgba(255, 240, 0, 0.5), 0 0 20px rgba(255, 240, 0, 0.3);
+
+    }
+
+    to {
+
+        /* Estado final: Brilho Amarelo Neon Forte */
+
+        outline: 10px solid #fff000; 
+
+        box-shadow: 0 0 15px #fff000, 0 0 30px #fff000;
+
+    }
+
+}
+
+
+
+/* ------------------------------------------------ */
+
+/* 3. ESTILOS DO CARROSSEL (SEÇÃO 2) - VOLTANDO AO FORMATO ORIGINAL */
+
+/* ------------------------------------------------ */
+
+
+
+.carrossel-wrapper {
+
+    perspective: 1000px; 
+
+    width: 300px;
+
+    height: 200px; /* Voltou à altura original */
+
+    margin: 40px auto;
+
+}
+
+
+
+.carrossel-3d {
+
+    width: 100%;
+
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d; 
+
+    transform: rotateX(-10deg); 
+
+    animation: girarCarrossel 30s infinite linear; 
+
+}
+
+
+
+.carrossel-3d:hover {
+
+    animation-play-state: paused; 
+
+}
+
+
+
+/* ESTILO ORIGINAL DO CARROSSEL (Retangular com sombra Ciano) */
+
+.foto-carrossel {
+
+    position: absolute;
+
+    width: 200px; /* Tamanho da foto */
+
+    height: 150px; /* Tamanho da foto */
+
+    object-fit: cover; 
+
+    
+
+    /* VOLTOU: Moldura mais simples (border) */
+
+    border-radius: 10px; 
+
+    border: 5px solid white; 
+
+    background-color: transparent; /* Remove o fundo branco da Polaroid */
+
+    padding: 0; /* Remove o padding da Polaroid */
+
+    
+
+    /* Sombra Dupla: Profundidade (preta) + Brilho (Ciano) */
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), /* Sombra preta para profundidade */
+
+                0 0 15px 0 #00ffff; /* Brilho Ciano Vibrante */
+
+    
+
+    /* Posição Original */
+
+    top: 25px; 
+
+    left: 50px; 
+
+    
+
+    transition: transform 0.3s, box-shadow 0.3s;
+
+}
+
+
+
+@keyframes girarCarrossel {
+
+    from { transform: rotateX(-10deg) rotateY(0deg); }
+
+    to { transform: rotateX(-10deg) rotateY(360deg); }
+
+}
+
+
+
+.mensagem-inicial {
+
+    margin-top: 20px;
+
+    font-size: 1.2em;
+
+    max-width: 500px;
+
+}
+
+
+
+/* ------------------------------------------------ */
+
+/* 4. ESTILOS DA SURPRESA FINAL E GLITTER */
+
+/* ------------------------------------------------ */
+
+
+
+/* Estilo para o botão "Feliz Aniversário" */
+
+#btn-final-surpresa {
+
+    padding: 15px 30px;
+
+    font-size: 1.5em;
+
+    font-weight: bold;
+
+    border: none;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    margin-top: 30px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.3s ease;
+
+    /* Cor de fundo Azul Ciano */
+
+    background-color: #00ffff; 
+
+    color: #5d017c; /* Texto em Roxo para contraste */
+
+    text-transform: uppercase;
+
+}
+
+
+
+#btn-final-surpresa:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+
+.surpresa-final-oculta {
+
+    display: none;
+
+    opacity: 0;
+
+    transform: scale(0.5);
+
+    transition: opacity 0.5s, transform 0.5s;
+
+    margin-top: 20px;
+
+}
+
+
+
+.surpresa-final-ativa {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    opacity: 1;
+
+    transform: scale(1);
+
+}
+
+
+
+.frase-aniversario {
+
+    font-size: 3em;
+
+    /* Frase em Amarelo Neon */
+
+    color: #fff000;
+
+    margin-bottom: 10px;
+
+    animation: pulsaCor 1s infinite alternate;
+
+}
+
+
+
+.gif-festa {
+
+    width: 150px;
+
+    height: 150px;
+
+    border-radius: 10px;
+
+    /* Brilho Amarelo Neon no GIF */
+
+    box-shadow: 0 0 15px #fff000;
+
+}
+
+
+
+@keyframes pulsaCor {
+
+    from {
+
+        /* Pulsa entre Amarelo Neon e Rosa Choque */
+
+        color: #fff000;
+
+        text-shadow: 0 0 5px #ff00c8;
+
+    }
+
+    to {
+
+        color: #ff00c8;
+
+        text-shadow: 0 0 10px #fff000;
+
+    }
+
+}
+
+
+
+/* Contêiner do Glitter */
+
+.glitter-container {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    pointer-events: none; 
+
+    z-index: 100; 
+
+}
